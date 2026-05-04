@@ -1,12 +1,12 @@
 /* =========================================
-   BAHA TECHNOCOM - MAIN SCRIPT
-   Clean, modular, beginner-friendly
+   BAHA TECHNOCOM - MAIN SCRIPT (OPTIMIZED)
+   Clean, stable, mobile-safe, beginner-friendly
 ========================================= */
 
 /* ========= STATE ========= */
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-/* ========= DOM ========= */
+/* ========= DOM ELEMENTS ========= */
 const productGrid = document.getElementById("productGrid");
 const cartItemsContainer = document.getElementById("cartItems");
 const cartCountEl = document.getElementById("cartCount");
@@ -26,7 +26,12 @@ const navMenu = document.getElementById("navMenu");
 
 /* ========= INIT ========= */
 document.addEventListener("DOMContentLoaded", () => {
-    renderProducts(products);
+    if (typeof products !== "undefined") {
+        renderProducts(products);
+    } else {
+        console.error("Products not loaded. Check product.js order.");
+    }
+
     updateCartUI();
     initEvents();
 });
@@ -37,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
 function renderProducts(list) {
     productGrid.innerHTML = "";
 
-    if (!list.length) {
+    if (!list || list.length === 0) {
         noResults.classList.remove("hidden");
         return;
     }
@@ -52,11 +57,16 @@ function renderProducts(list) {
             <img src="${product.image}" alt="${product.name}">
             <h3>${product.name}</h3>
             <p>KES ${product.price}</p>
-            <button class="btn">Add to Cart</button>
+            <button class="btn add-to-cart">Add to Cart</button>
         `;
 
-        const btn = card.querySelector("button");
-        btn.addEventListener("click", () => handleAddToCart(product, btn));
+        const btn = card.querySelector(".add-to-cart");
+
+        btn.addEventListener("click", () => {
+            addToCart(product);
+            animateAdd(btn);
+            showNotification("Item added to cart");
+        });
 
         productGrid.appendChild(card);
     });
@@ -65,7 +75,7 @@ function renderProducts(list) {
 /* =========================================
    CART LOGIC
 ========================================= */
-function handleAddToCart(product, button) {
+function addToCart(product) {
     const existing = cart.find(item => item.id === product.id);
 
     if (existing) {
@@ -76,24 +86,22 @@ function handleAddToCart(product, button) {
 
     saveCart();
     updateCartUI();
-    animateAdd(button);
-    showNotification("Item added to cart");
 }
 
 function updateCartUI() {
     cartItemsContainer.innerHTML = "";
 
-    if (!cart.length) {
+    if (cart.length === 0) {
         emptyCartMessage.style.display = "block";
     } else {
         emptyCartMessage.style.display = "none";
     }
 
-    let total = 0;
+    let subtotal = 0;
     let count = 0;
 
     cart.forEach(item => {
-        total += item.price * item.quantity;
+        subtotal += item.price * item.quantity;
         count += item.quantity;
 
         const el = document.createElement("div");
@@ -112,8 +120,10 @@ function updateCartUI() {
         cartItemsContainer.appendChild(el);
     });
 
-    applyDelivery(total);
+    const finalTotal = applyDelivery(subtotal);
+
     cartCountEl.textContent = count;
+    totalPriceEl.textContent = finalTotal;
 }
 
 function updateQuantity(id, type) {
@@ -122,7 +132,7 @@ function updateQuantity(id, type) {
 
     if (type === "increase") {
         item.quantity++;
-    } else if (type === "decrease") {
+    } else {
         item.quantity > 1 ? item.quantity-- : removeItem(id);
     }
 
@@ -153,7 +163,7 @@ function applyDelivery(subtotal) {
         deliveryDetails.classList.add("hidden");
     }
 
-    totalPriceEl.textContent = subtotal + fee;
+    return subtotal + fee;
 }
 
 /* =========================================
@@ -162,7 +172,7 @@ function applyDelivery(subtotal) {
 function handleSearch() {
     const query = searchInput.value.toLowerCase();
 
-    const filtered = products.filter(p =>
+    const filtered = (products || []).filter(p =>
         p.name.toLowerCase().includes(query)
     );
 
@@ -173,7 +183,7 @@ function handleSearch() {
    CHECKOUT (WHATSAPP)
 ========================================= */
 function handleCheckout() {
-    if (!cart.length) {
+    if (cart.length === 0) {
         alert("Your cart is empty.");
         return;
     }
@@ -185,32 +195,32 @@ function handleCheckout() {
     const fee = parseInt(deliveryFeeInput.value) || 0;
 
     if (!name || !phone) {
-        alert("Please enter your name and phone.");
+        alert("Please enter your name and phone number.");
         return;
     }
 
-    let message = `*Baha Technocom Order*\n\n`;
+    let message = `*BAHA TECHNOCOM ORDER*\n\n`;
     message += `Name: ${name}\nPhone: ${phone}\n\nItems:\n`;
 
-    let total = 0;
+    let subtotal = 0;
 
     cart.forEach(item => {
-        const subtotal = item.price * item.quantity;
-        total += subtotal;
-        message += `- ${item.name} x${item.quantity} = KES ${subtotal}\n`;
+        const total = item.price * item.quantity;
+        subtotal += total;
+        message += `- ${item.name} x${item.quantity} = KES ${total}\n`;
     });
 
-    message += `\nSubtotal: KES ${total}\n`;
+    message += `\nSubtotal: KES ${subtotal}\n`;
 
     if (deliveryType === "delivery") {
         message += `Delivery Location: ${location}\n`;
         message += `Delivery Fee: KES ${fee}\n`;
-        total += fee;
+        subtotal += fee;
     } else {
         message += `Pickup: Free\n`;
     }
 
-    message += `\n*Total: KES ${total}*\n`;
+    message += `\nTOTAL: KES ${subtotal}\n`;
 
     const url = `https://wa.me/254115652612?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank");
@@ -226,6 +236,7 @@ function animateAdd(button) {
 
 function showNotification(text) {
     const el = document.createElement("div");
+
     el.textContent = text;
     el.style.cssText = `
         position: fixed;
@@ -236,8 +247,10 @@ function showNotification(text) {
         color: #fff;
         padding: 10px 16px;
         border-radius: 8px;
-        z-index: 2000;
+        z-index: 9999;
+        font-size: 14px;
     `;
+
     document.body.appendChild(el);
 
     setTimeout(() => el.remove(), 2000);
@@ -247,34 +260,32 @@ function showNotification(text) {
    EVENTS
 ========================================= */
 function initEvents() {
-    // Search
     searchInput.addEventListener("input", handleSearch);
 
-    // Delivery
-    deliveryOption.addEventListener("change", () => updateCartUI());
-    deliveryFeeInput.addEventListener("input", () => updateCartUI());
+    deliveryOption.addEventListener("change", updateCartUI);
+    deliveryFeeInput.addEventListener("input", updateCartUI);
 
-    // Checkout
     checkoutBtn.addEventListener("click", handleCheckout);
 
-    // Cart controls (event delegation)
-    cartItemsContainer.addEventListener("click", e => {
-        const id = Number(e.target.dataset.id);
+    cartItemsContainer.addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
 
-        if (e.target.classList.contains("increase")) {
+        const id = Number(btn.dataset.id);
+
+        if (btn.classList.contains("increase")) {
             updateQuantity(id, "increase");
         }
 
-        if (e.target.classList.contains("decrease")) {
+        if (btn.classList.contains("decrease")) {
             updateQuantity(id, "decrease");
         }
 
-        if (e.target.classList.contains("remove")) {
+        if (btn.classList.contains("remove")) {
             removeItem(id);
         }
     });
 
-    // Mobile nav
     hamburger.addEventListener("click", () => {
         navMenu.classList.toggle("active");
     });
