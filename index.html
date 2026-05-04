@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baha Technocom | Affordable Electronics in Emasatsi Market</title>
+    <meta name="description" content="Buy affordable and quality electronics from Baha Technocom at Emasatsi Market. Order easily via WhatsApp with fast and reliable service.">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- TOP INFO BAR -->
+    <div class="top-bar">
+        <p>📍 Emasatsi Market (Opposite Omwaka’s / Mama Femi’s Shop) | 📞 0115652612</p>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">Baha Technocom</div>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="index.html#products">Shop</a>
+                <a href="contact.html">Contact</a>
+                <a href="index.html#cart">Cart</a>
+            </nav>
+
+            <!-- CART ICON -->
+            <div class="cart-icon" id="cartIcon" aria-label="Shopping cart">
+                🛒 <span id="cartCount">0</span>
+            </div>
+
+            <!-- HAMBURGER -->
+            <div class="hamburger" id="hamburger" aria-label="Menu">
+                ☰
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Reliable Electronics at Affordable Prices</h1>
+            <p>Your trusted shop in Emasatsi Market for quality gadgets and accessories.</p>
+            <a href="#products" class="btn">Browse Products</a>
+        </div>
+        <div class="hero-image">
+            <img src="images/hero.jpg" alt="Display of electronics available at Baha Technocom">
+        </div>
+    </section>
+
+    <!-- SEARCH -->
+    <section class="search-section">
+        <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Search electronics (e.g. earphones, chargers...)" 
+            aria-label="Search products"
+        >
+        <p id="noResults" class="hidden">No products found.</p>
+    </section>
+
+    <!-- PRODUCTS -->
+    <main id="products" class="products-section">
+        <h2>Our Products</h2>
+        <div id="productGrid" class="product-grid">
+            <!-- Products loaded via JS -->
+        </div>
+    </main>
+
+    <!-- CART -->
+    <section id="cart" class="cart-section">
+        <h2>Your Cart</h2>
+
+        <!-- EMPTY STATE -->
+        <p id="emptyCartMessage" class="empty-cart">Your cart is currently empty.</p>
+
+        <!-- CART ITEMS -->
+        <div id="cartItems" class="cart-items"></div>
+
+        <!-- DELIVERY -->
+        <div class="delivery-section">
+            <label for="deliveryOption">Delivery Option</label>
+            <select id="deliveryOption">
+                <option value="pickup">Pickup (Free)</option>
+                <option value="delivery">Delivery</option>
+            </select>
+        </div>
+
+        <!-- DELIVERY DETAILS -->
+        <div id="deliveryDetails" class="delivery-details hidden">
+            <input 
+                type="text" 
+                id="deliveryLocation" 
+                placeholder="Delivery location (e.g. town, stage)"
+            >
+            <input 
+                type="number" 
+                id="deliveryFee" 
+                placeholder="Delivery fee (KES)"
+            >
+        </div>
+
+        <!-- TOTAL -->
+        <div class="cart-total">
+            <h3>Total: KES <span id="totalPrice">0</span></h3>
+        </div>
+
+        <!-- CUSTOMER INFO -->
+        <div class="customer-info">
+            <input 
+                type="text" 
+                id="customerName" 
+                placeholder="Full Name"
+            >
+            <input 
+                type="tel" 
+                id="customerPhone" 
+                placeholder="Phone Number"
+            >
+        </div>
+
+        <!-- CHECKOUT -->
+        <button id="checkoutBtn" class="btn primary-btn">
+            Order via WhatsApp
+        </button>
+    </section>
+
+    <!-- WHY US -->
+    <section id="why" class="why-section">
+        <h2>Why Choose Baha Technocom</h2>
+        <div class="why-grid">
+            <div class="why-card">
+                <h3>Affordable Prices</h3>
+                <p>Get value for your money on all electronics.</p>
+            </div>
+            <div class="why-card">
+                <h3>Quality Products</h3>
+                <p>We stock reliable and tested gadgets only.</p>
+            </div>
+            <div class="why-card">
+                <h3>Fast & Easy Ordering</h3>
+                <p>Order quickly through WhatsApp with instant support.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="testimonials-section">
+        <h2>Customer Reviews</h2>
+
+        <div class="testimonial-card">
+            <p>"Very affordable and genuine products. Highly recommend!"</p>
+            <span>- Customer</span>
+        </div>
+
+        <div class="testimonial-card">
+            <p>"Fast service and friendly support. I’ll definitely come back."</p>
+            <span>- Regular Buyer</span>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>Baha Technocom</h3>
+            <p>📍 Emasatsi Market (Opposite Omwaka’s / Mama Femi’s Shop)</p>
+            <p>📞 0115652612</p>
+            <p>&copy; 2026 Baha Technocom. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP -->
+    <a 
+        href="https://wa.me/254115652612" 
+        class="whatsapp-float" 
+        target="_blank" 
+        aria-label="Chat with Baha Technocom on WhatsApp"
+    >
+        💬
+    </a>
+
+    <!-- SCRIPTS -->
+    <script src="script.js"></script>
+
+</body>
+</html>
